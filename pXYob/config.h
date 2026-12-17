@@ -75,3 +75,7 @@
 #undef ENABLE_RGB_MATRIX_STARLIGHT_DUAL_HUE
 #undef ENABLE_RGB_MATRIX_STARLIGHT_DUAL_SAT
 #undef ENABLE_RGB_MATRIX_RIVERFLOW
+
+// Custom QMK here
+// Per-key hold-on-other-key-press, used only for the F/J Shift keys (see keymap.c).
+#define HOLD_ON_OTHER_KEY_PRESS_PER_KEY

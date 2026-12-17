@@ -513,3 +513,18 @@ bool process_record_user(uint16_t keycode, keyrecord_t *record) {
   }
   return true;
 }
+
+// Custom QMK here
+// F/J Shift: act as Shift as soon as an opposite-hand key goes down, so fast
+// capitals ("When", "I") don't come out as two taps ("jwhen", "fi") when Shift
+// is released before the letter. Chordal Hold still makes same-hand rolls taps.
+// Deliberately not global: layer-taps (G, H, I, ', Space, Enter) would misfire.
+bool get_hold_on_other_key_press(uint16_t keycode, keyrecord_t *record) {
+    switch (keycode) {
+        case MT(MOD_LSFT, KC_F):
+        case MT(MOD_RSFT, KC_J):
+            return true;
+        default:
+            return false;
+    }
+}
